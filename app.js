@@ -164,4 +164,180 @@
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
+
+  // =========================================================================
+  // Animated Background Canvas: Flowing Aurora Waves, Constellation & Meteors
+  // =========================================================================
+  const bgCanvas = document.getElementById('bg-canvas');
+  const ctx = bgCanvas ? bgCanvas.getContext('2d') : null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (bgCanvas && ctx) {
+    let width = 0;
+    let height = 0;
+    let scrollFactor = 0;
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+    const nodes = [];
+    const meteors = [];
+
+    const initNodes = () => {
+      nodes.length = 0;
+      const count = Math.min(85, Math.max(40, Math.floor((width * height) / 18000)));
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: (Math.random() - 0.5) * 0.36,
+          r: Math.random() * 1.7 + 0.6,
+          phase: Math.random() * Math.PI * 2,
+          tint: i % 3 === 0 ? '56, 189, 248' : i % 3 === 1 ? '129, 140, 248' : '52, 211, 153'
+        });
+      }
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      bgCanvas.width = Math.floor(width * dpr);
+      bgCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initNodes();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollFactor = window.scrollY / max;
+    }, { passive: true });
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      pointerX = e.clientX / Math.max(1, width);
+      pointerY = e.clientY / Math.max(1, height);
+    }, { passive: true });
+
+    let t = 0;
+    let nextMeteorAt = 1.6;
+
+    const drawWave = (yRatio, amp, freq, speed, color, alpha) => {
+      ctx.beginPath();
+      const baseY = height * yRatio - scrollFactor * 60;
+      ctx.moveTo(0, height);
+      for (let x = 0; x <= width; x += 24) {
+        const y =
+          baseY +
+          Math.sin(x * freq + t * speed) * amp +
+          Math.cos(x * freq * 0.55 - t * speed * 0.7) * (amp * 0.55);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, baseY - amp, 0, baseY + amp * 3.2);
+      grad.addColorStop(0, `rgba(${color}, ${alpha})`);
+      grad.addColorStop(1, 'rgba(6, 9, 19, 0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+    };
+
+    const renderBg = () => {
+      t += 0.014;
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Flowing Aurora Waves
+      drawWave(0.28, 42, 0.0026, 0.9, '56, 189, 248', 0.085);
+      drawWave(0.44, 52, 0.0021, -0.7, '129, 140, 248', 0.075);
+      drawWave(0.62, 38, 0.0031, 0.6, '52, 211, 153', 0.055);
+
+      // 2. Constellation Starfield
+      const parallaxX = (pointerX - 0.5) * 16;
+      const parallaxY = (pointerY - 0.5) * 16;
+      const linkDist = 128;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!prefersReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -10) n.x = width + 10;
+          if (n.x > width + 10) n.x = -10;
+          if (n.y < -10) n.y = height + 10;
+          if (n.y > height + 10) n.y = -10;
+        }
+
+        const px = n.x + parallaxX * (n.r * 0.35);
+        const py = n.y + parallaxY * (n.r * 0.35);
+        const twinkle = 0.35 + 0.5 * Math.abs(Math.sin(t * 1.1 + n.phase));
+
+        ctx.fillStyle = `rgba(${n.tint}, ${twinkle.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, n.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const mx = m.x + parallaxX * (m.r * 0.35);
+          const my = m.y + parallaxY * (m.r * 0.35);
+          const dx = px - mx;
+          const dy = py - my;
+          const dist = Math.hypot(dx, dy);
+          if (dist < linkDist) {
+            const lineAlpha = (1 - dist / linkDist) * 0.16;
+            ctx.strokeStyle = `rgba(148, 163, 184, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(mx, my);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 3. Occasional Sleek Shooting Stars
+      if (!prefersReduced && t > nextMeteorAt) {
+        nextMeteorAt = t + 2.8 + Math.random() * 3.5;
+        meteors.push({
+          x: Math.random() * width * 0.8 + width * 0.1,
+          y: Math.random() * height * 0.35,
+          vx: -(6 + Math.random() * 4),
+          vy: 2.6 + Math.random() * 2,
+          len: 75 + Math.random() * 55,
+          alpha: 0.9
+        });
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.alpha -= 0.018;
+        if (m.alpha <= 0) {
+          meteors.splice(i, 1);
+          continue;
+        }
+        const tailX = m.x - m.vx * (m.len / 8);
+        const tailY = m.y - m.vy * (m.len / 8);
+        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+        grad.addColorStop(0.35, `rgba(56, 189, 248, ${(m.alpha * 0.65).toFixed(2)})`);
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+      }
+
+      if (!prefersReduced) {
+        requestAnimationFrame(renderBg);
+      }
+    };
+
+    renderBg();
+  }
 })();
