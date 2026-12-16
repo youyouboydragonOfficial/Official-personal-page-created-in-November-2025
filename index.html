@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/190448703?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+JP:wght@500;700;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 
   <script type="application/ld+json">
@@ -41,28 +41,26 @@
   </script>
 </head>
 <body>
-  <!-- Scroll Progress Comet -->
+  <!-- Top Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Full-Viewport Interactive Starfield & Shockwave Canvas -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- Cursor Sparkle Canvas -->
-  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+  <!-- Smooth Ambient Gradient Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
 
   <!-- Sticky Frosted Glass Header -->
   <header id="navbar" class="navbar">
     <div class="nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-avatar-ring">
+        <span class="brand-avatar">
           <img src="https://avatars.githubusercontent.com/u/190448703?v=4" alt="youyouboy_dragon official icon" />
         </span>
-        <span class="brand-text">
-          <span class="brand-name">youyouboy_dragon official</span>
-          <span class="brand-sub" data-i18n="brandSub">Official Creator &amp; Dev Portal</span>
-        </span>
+        <span class="brand-name">youyouboy_dragon official</span>
       </a>
 
       <div class="nav-right">
@@ -70,40 +68,32 @@
           <a href="#top" data-i18n="navHome">ホーム</a>
           <a href="#youtube" data-i18n="navYoutube">YouTube</a>
           <a href="#sns" data-i18n="navSns">SNS</a>
-          <a href="#projects" data-i18n="navProjects">制作・ツール</a>
+          <a href="#tools" data-i18n="navTools">ツール</a>
           <a class="nav-cta" href="https://youyouboydragonofficial.github.io/youyouboy_dragon-Official.form/" target="_blank" rel="noreferrer noopener" data-i18n="navContact">お問い合わせ</a>
         </nav>
 
-        <div class="nav-controls">
-          <div class="theme-dots" role="group" aria-label="Color theme">
-            <button class="theme-dot active" type="button" data-theme-btn="cyber" title="Cyber Cyan" aria-label="Cyber Cyan theme"></button>
-            <button class="theme-dot" type="button" data-theme-btn="dragon" title="Crimson Dragon" aria-label="Crimson Dragon theme"></button>
-            <button class="theme-dot" type="button" data-theme-btn="aurora" title="Aurora Emerald" aria-label="Aurora Emerald theme"></button>
-          </div>
-
-          <div class="lang-switch" role="group" aria-label="Language switch">
-            <button class="lang-btn active" type="button" data-lang="ja">日本語</button>
-            <button class="lang-btn" type="button" data-lang="en">EN</button>
-          </div>
-
-          <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="4" y1="7" x2="20" y2="7"></line>
-              <line x1="4" y1="12" x2="20" y2="12"></line>
-              <line x1="4" y1="17" x2="20" y2="17"></line>
-            </svg>
-          </button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" type="button" data-lang="ja">日本語</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
         </div>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Drawer -->
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
     <a href="#top" data-i18n="navHome">ホーム</a>
     <a href="#youtube" data-i18n="navYoutube">YouTube</a>
     <a href="#sns" data-i18n="navSns">SNS</a>
-    <a href="#projects" data-i18n="navProjects">制作・ツール</a>
+    <a href="#tools" data-i18n="navTools">ツール</a>
     <a href="http://sirodorasakuseiyoutubechecke1.jimdofree.com" target="_blank" rel="noreferrer noopener">城ドラ作成係 youtube checker</a>
     <a href="https://youyouboydragonofficial.github.io/youyouboy_dragon-Official.form/" target="_blank" rel="noreferrer noopener" data-i18n="navContact">お問い合わせ</a>
   </nav>
@@ -114,171 +104,78 @@
       <div class="hero-bg-photo" aria-hidden="true"></div>
       <div class="hero-bg-vignette" aria-hidden="true"></div>
 
-      <div class="hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span data-i18n="heroBadge">2025 → 2026 UI REMASTERED · 公式ポータル</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span class="hero-subtitle-lead" data-i18n="heroLead">動画クリエイター &amp; Windows/3Dアプリ開発スタジオ</span>
-            <span class="gradient-text">youyouboy_dragon<br />Official</span>
-          </h1>
-
-          <p class="hero-desc" data-i18n="heroDesc">
-            youyouboy_dragon official の動画にチャンネル登録・高評価・コメントをよろしくお願いします！YouTube・SNS・ツール・開発プロジェクトをまとめた次世代公式ホームページ。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://www.youtube.com/watch?v=BfI0HS6NxUo" target="_blank" rel="noreferrer noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              <span data-i18n="heroWatchBtn">注目動画を視聴する</span>
-            </a>
-            <a class="btn btn-secondary" href="https://www.youtube.com/channel/UCsPGEDDW8epuLbJCqbNgyQA" target="_blank" rel="noreferrer noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
-              <span data-i18n="heroChannelBtn">YouTube チャンネル</span>
-            </a>
-          </div>
-
-          <div class="hero-telemetry">
-            <div class="telemetry-box">
-              <div class="telemetry-label" data-i18n="telemetryTimeLabel">TOKYO / JST</div>
-              <div id="jst-clock" class="telemetry-val">--:--:-- JST</div>
-            </div>
-            <div class="telemetry-box">
-              <div class="telemetry-label" data-i18n="telemetryRoleLabel">CREATOR ROLE</div>
-              <div class="telemetry-val" data-i18n="telemetryRoleVal">YouTube / Dev</div>
-            </div>
-            <div class="telemetry-box">
-              <div class="telemetry-label" data-i18n="telemetryStatusLabel">PORTAL STATUS</div>
-              <div class="telemetry-val" data-i18n="telemetryStatusVal">ONLINE · 2026</div>
-            </div>
-          </div>
+      <div class="hero-inner">
+        <div class="hero-avatar-wrap">
+          <img src="https://avatars.githubusercontent.com/u/190448703?v=4" alt="youyouboy_dragon official avatar" />
         </div>
 
-        <!-- Interactive 3D Stage Card -->
-        <div class="glass-card tilt-card hero-stage-card">
-          <div class="stage-top-bar">
-            <span class="stage-live-pill">
-              <span class="stage-live-dot"></span>
-              <span data-i18n="stageTitle">Cyber Dragon 3D Core</span>
-            </span>
-            <span class="stage-hint" data-i18n="stageHint">ドラッグで回転 · クリックで衝撃波</span>
-          </div>
-
-          <div id="stage-canvas-wrap" class="stage-canvas-wrap">
-            <canvas id="hero-3d-canvas"></canvas>
-            <div id="stage-overlay-tag" class="stage-overlay-badge">Dragon Core · Cyber Icosahedron</div>
-          </div>
-
-          <div class="stage-controls">
-            <div class="stage-ctrl-row">
-              <span class="ctrl-label" data-i18n="stageModeLabel">モード</span>
-              <div class="pill-group">
-                <button class="mini-pill active" type="button" data-stage-mode="core">Dragon Core</button>
-                <button class="mini-pill" type="button" data-stage-mode="prism">Aurora Prism</button>
-                <button class="mini-pill" type="button" data-stage-mode="vortex">Cyber Vortex</button>
-              </div>
-            </div>
-            <div class="stage-ctrl-row">
-              <span class="ctrl-label" data-i18n="stageEnergyLabel">回転速度</span>
-              <input id="stage-energy-range" class="energy-slider" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="3D animation speed" />
-              <span id="stage-energy-val" class="ctrl-val">65%</span>
-            </div>
-          </div>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">youyouboy_dragon official · 公式サイト</span>
         </div>
+
+        <h1 class="hero-title">
+          <span class="gradient-text">youyouboy_dragon<br />Official</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          youyouboy_dragon official の動画にチャンネル登録とグッドボタンとコメントをよろしくお願いします！公式チャンネル・SNS・ツールへのリンクをまとめています。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.youtube.com/channel/UCsPGEDDW8epuLbJCqbNgyQA" target="_blank" rel="noreferrer noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            <span data-i18n="heroChannelBtn">YouTube チャンネルを見る</span>
+          </a>
+          <a class="btn btn-secondary" href="#sns" data-i18n="heroSnsBtn">SNS・プロフィールへ</a>
+        </div>
+
+        <a class="scroll-cue" href="#youtube" aria-label="Scroll to YouTube section">
+          <span class="scroll-mouse"></span>
+          <span>SCROLL</span>
+        </a>
       </div>
     </section>
 
-    <!-- Kinetic Marquee Ribbon -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">YOUYOUBOY_DRAGON OFFICIAL <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">YOUTUBE CREATOR <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">城ドラ作成係 <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">WINDOWS 3D APPS <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">MINECRAFT MODS &amp; DATAPACKS <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">TIKTOK &amp; INSTAGRAM <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">YOUYOUBOY_DRAGON OFFICIAL <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">YOUTUBE CREATOR <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">城ドラ作成係 <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">WINDOWS 3D APPS <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">MINECRAFT MODS &amp; DATAPACKS <span class="marquee-sep">◆</span></span>
-        <span class="marquee-item">TIKTOK &amp; INSTAGRAM <span class="marquee-sep">◆</span></span>
-      </div>
-    </div>
-
-    <!-- YouTube Spotlight Section -->
+    <!-- YouTube Channel Section -->
     <section id="youtube" class="section">
       <div class="section-header reveal">
-        <span class="section-kicker" data-i18n="ytKicker">VIDEO &amp; CHANNEL SPOTLIGHT</span>
-        <h2 class="section-title"><span class="gradient-text" data-i18n="ytTitle">YouTube チャンネル＆注目動画</span></h2>
-        <p class="section-desc" data-i18n="ytDesc">最新の動画コンテンツをチェック。チャンネル登録とグッドボタン、コメントでの応援が制作の原動力になります！</p>
+        <span class="section-kicker" data-i18n="ytKicker">OFFICIAL YOUTUBE</span>
+        <h2 class="section-title"><span class="gradient-text" data-i18n="ytTitle">youyouboy_dragon official YouTube</span></h2>
+        <p class="section-desc" data-i18n="ytDesc">最新の動画コンテンツを配信中。ぜひチャンネル登録と高評価、コメントでの応援をよろしくお願いします！</p>
       </div>
 
-      <div class="youtube-grid">
-        <div class="glass-card tilt-card video-spotlight-card reveal">
-          <a class="video-thumb-link" href="https://www.youtube.com/watch?v=BfI0HS6NxUo" target="_blank" rel="noreferrer noopener" aria-label="Watch featured video on YouTube">
-            <img src="https://img.youtube.com/vi/BfI0HS6NxUo/hqdefault.jpg" alt="youyouboy_dragon official featured video thumbnail" loading="lazy" />
-            <div class="video-play-overlay">
-              <span class="play-orb">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-            </div>
-          </a>
-          <div class="video-meta">
-            <div>
-              <span class="sns-tag" data-i18n="ytFeaturedTag">FEATURED VIDEO</span>
-              <h3 style="margin: 4px 0 6px; font-size: 1.32rem;" data-i18n="ytFeaturedTitle">youyouboy_dragon official おすすめ動画</h3>
-              <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;" data-i18n="ytFeaturedDesc">下のサムネイルまたはボタンから直接 YouTube へアクセスして視聴できます。</p>
-            </div>
-            <a class="btn btn-youtube" href="https://www.youtube.com/watch?v=BfI0HS6NxUo" target="_blank" rel="noreferrer noopener" data-i18n="ytWatchNow">YouTube で再生する</a>
+      <div class="glass-card yt-banner-card reveal">
+        <div class="yt-banner-left">
+          <div class="yt-icon-orb" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </div>
+          <div class="yt-banner-text">
+            <span class="sns-tag" style="color: #fb7185;" data-i18n="ytChannelTag">OFFICIAL CHANNEL</span>
+            <h3 data-i18n="ytChannelTitle">youyouboy_dragon official チャンネル</h3>
+            <p data-i18n="ytChannelDesc">動画のチェック・チャンネル登録はこちらから。</p>
           </div>
         </div>
-
-        <div class="glass-card tilt-card channel-card reveal">
-          <div>
-            <div class="eq-bars" aria-hidden="true">
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-            </div>
-            <div style="margin-top: 22px;">
-              <span class="sns-tag" style="color: #fb7185;" data-i18n="ytChannelTag">OFFICIAL CHANNEL</span>
-              <h3 style="margin: 8px 0 12px; font-size: 1.65rem; font-weight: 900;" data-i18n="ytChannelTitle">youyouboy_dragon official YouTube</h3>
-              <p style="margin: 0; color: var(--text-secondary);" data-i18n="ytChannelDesc">動画の更新や企画コンテンツを配信中。見逃さないようにチャンネル登録をよろしくお願いします！</p>
-            </div>
-          </div>
-
-          <a class="btn btn-youtube" href="https://www.youtube.com/channel/UCsPGEDDW8epuLbJCqbNgyQA" target="_blank" rel="noreferrer noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-            <span data-i18n="ytGoChannel">YouTube チャンネルへ移動</span>
-          </a>
-        </div>
+        <a class="btn btn-youtube" href="https://www.youtube.com/channel/UCsPGEDDW8epuLbJCqbNgyQA" target="_blank" rel="noreferrer noopener" data-i18n="ytGoChannel">YouTube へ移動</a>
       </div>
     </section>
 
-    <!-- SNS & Community Hub -->
+    <!-- SNS & Profile Section -->
     <section id="sns" class="section">
       <div class="section-header reveal">
-        <span class="section-kicker" data-i18n="snsKicker">SNS &amp; COMMUNITY HUB</span>
+        <span class="section-kicker" data-i18n="snsKicker">SNS &amp; PROFILE</span>
         <h2 class="section-title"><span class="gradient-text" data-i18n="snsTitle">公式 SNS ＆ プロフィール</span></h2>
-        <p class="section-desc" data-i18n="snsDesc">TikTok・Instagram・X（旧Twitter）・Wikipedia 利用者ページまで、公式リンクをひとまとめに。</p>
+        <p class="section-desc" data-i18n="snsDesc">TikTok・Instagram・X（Twitter）・Wikipedia 利用者ページへの公式リンクです。</p>
       </div>
 
       <div class="sns-grid">
-        <!-- TikTok -->
-        <article class="glass-card tilt-card sns-card reveal">
+        <article class="glass-card sns-card reveal">
           <div class="sns-card-body">
-            <span class="sns-tag">SHORT VIDEO · TIKTOK</span>
+            <span class="sns-tag">TIKTOK</span>
             <h3>TikTok</h3>
-            <p data-i18n="snsTikTokDesc">youyouboy_dragon official は TikTok でもショート動画を公開しています。ぜひフォローしてください！</p>
+            <p data-i18n="snsTikTokDesc">youyouboy_dragon official は TikTok もやっています。ぜひフォローしてください！</p>
             <div class="sns-card-action">
-              <a class="btn btn-secondary" href="https://www.tiktok.com/@user818142209904" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">ページを見る</a>
+              <a class="btn btn-secondary" href="https://www.tiktok.com/@user818142209904" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">詳しく見る</a>
             </div>
           </div>
           <div class="sns-visual sns-visual-tiktok">
@@ -286,18 +183,17 @@
           </div>
         </article>
 
-        <!-- Instagram -->
-        <article class="glass-card tilt-card sns-card reveal">
+        <article class="glass-card sns-card reveal">
           <div class="sns-card-body">
-            <span class="sns-tag" style="color: #f472b6;">PHOTO &amp; STORIES · INSTAGRAM</span>
+            <span class="sns-tag" style="color: #f472b6;">INSTAGRAM</span>
             <h3>Instagram</h3>
-            <p data-i18n="snsIgDesc">youyouboy_dragon official のインスタグラムをぜひチェックしてみてください。</p>
+            <p data-i18n="snsIgDesc">youyouboy_dragon official のインスタグラムをぜひ見てみてください。</p>
             <div class="sns-card-action">
-              <a class="btn btn-secondary" href="https://www.instagram.com/sirodorasakuseigakari/" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">ページを見る</a>
+              <a class="btn btn-secondary" href="https://www.instagram.com/sirodorasakuseigakari/" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">詳しく見る</a>
             </div>
           </div>
           <div class="sns-visual sns-visual-ig" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -305,35 +201,33 @@
           </div>
         </article>
 
-        <!-- X (Twitter) -->
-        <article class="glass-card tilt-card sns-card reveal">
+        <article class="glass-card sns-card reveal">
           <div class="sns-card-body">
-            <span class="sns-tag">REALTIME UPDATES · X</span>
+            <span class="sns-tag">X (TWITTER)</span>
             <h3>X (Twitter)</h3>
-            <p data-i18n="snsXDesc">最新のお知らせや日々のつぶやきは公式 X（Twitter）からリアルタイムで発信中。</p>
+            <p data-i18n="snsXDesc">最新のお知らせや日々の投稿は公式 X（Twitter）から。</p>
             <div class="sns-card-action">
-              <a class="btn btn-secondary" href="https://x.com/sirodorasakusei" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">ページを見る</a>
+              <a class="btn btn-secondary" href="https://x.com/sirodorasakusei" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">詳しく見る</a>
             </div>
           </div>
           <div class="sns-visual sns-visual-x" aria-hidden="true">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
           </div>
         </article>
 
-        <!-- Wikipedia Detailed Info -->
-        <article class="glass-card tilt-card sns-card reveal">
+        <article class="glass-card sns-card reveal">
           <div class="sns-card-body">
-            <span class="sns-tag" style="color: var(--accent-3);">ARCHIVE &amp; BIOGRAPHY</span>
-            <h3 data-i18n="snsWikiTitle">詳細プロフィール (Wikipedia)</h3>
-            <p data-i18n="snsWikiDesc">youyouboy_dragon official の詳しい活動内容や詳細情報はこちらからご覧いただけます。</p>
+            <span class="sns-tag" style="color: var(--accent-3);">WIKIPEDIA</span>
+            <h3 data-i18n="snsWikiTitle">youyouboy_dragon official 詳細</h3>
+            <p data-i18n="snsWikiDesc">youyouboy_dragon official の細かい内容を見る。</p>
             <div class="sns-card-action">
-              <a class="btn btn-secondary" href="https://ja.wikipedia.org/wiki/%E5%88%A9%E7%94%A8%E8%80%85:%E5%9F%8E%E3%83%89%E3%83%A9%E5%9B%A3%E4%BD%93" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">ページを見る</a>
+              <a class="btn btn-secondary" href="https://ja.wikipedia.org/wiki/%E5%88%A9%E7%94%A8%E8%80%85:%E5%9F%8E%E3%83%89%E3%83%A9%E5%9B%A3%E4%BD%93" target="_blank" rel="noreferrer noopener" data-i18n="snsVisitBtn">詳しく見る</a>
             </div>
           </div>
           <div class="sns-visual sns-visual-wiki" aria-hidden="true">
-            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -343,109 +237,49 @@
       </div>
     </section>
 
-    <!-- Tools & Studio Projects -->
-    <section id="projects" class="section">
+    <!-- Tools & Links Section -->
+    <section id="tools" class="section">
       <div class="section-header reveal">
-        <span class="section-kicker" data-i18n="projKicker">TOOLS &amp; STUDIO PROJECTS</span>
-        <h2 class="section-title"><span class="gradient-text" data-i18n="projTitle">城ドラ作成係ツール ＆ 開発アーカイブ</span></h2>
-        <p class="section-desc" data-i18n="projDesc">YouTube チェッカーをはじめ、Windows 3DデスクトップアプリやAIツールなど、多彩な自作プロジェクトを公開中。</p>
+        <span class="section-kicker" data-i18n="toolsKicker">TOOLS &amp; LINKS</span>
+        <h2 class="section-title"><span class="gradient-text" data-i18n="toolsTitle">ツール ＆ 関連リンク</span></h2>
+        <p class="section-desc" data-i18n="toolsDesc">城ドラ作成係 youtube checker や公式 GitHub ページへアクセスできます。</p>
       </div>
 
-      <!-- Featured Web Tool: Youtube Checker -->
-      <div class="glass-card tilt-card checker-feature reveal">
-        <div class="checker-bg" aria-hidden="true"></div>
-        <div class="checker-overlay" aria-hidden="true"></div>
-        <div class="checker-content">
-          <span class="sns-tag" data-i18n="checkerTag">OFFICIAL WEB TOOL</span>
-          <h3 data-i18n="checkerTitle">城ドラ作成係 youtube checker</h3>
-          <p data-i18n="checkerDesc">チャンネルや動画状況を手軽にチェックできる公式 Web ツール。ワンクリックでアクセスできます。</p>
-          <a class="btn btn-primary" href="http://sirodorasakuseiyoutubechecke1.jimdofree.com" target="_blank" rel="noreferrer noopener" data-i18n="checkerBtn">ツールを開く</a>
+      <div class="tools-grid">
+        <div class="glass-card checker-feature reveal">
+          <div class="checker-bg" aria-hidden="true"></div>
+          <div class="checker-overlay" aria-hidden="true"></div>
+          <div class="checker-content">
+            <span class="sns-tag" data-i18n="checkerTag">WEB TOOL</span>
+            <h3 data-i18n="checkerTitle">城ドラ作成係 youtube checker</h3>
+            <p data-i18n="checkerDesc">チャンネルや動画チェック用の公式 Web ツールです。</p>
+          </div>
+          <div style="position: relative; z-index: 1;">
+            <a class="btn btn-primary" href="http://sirodorasakuseiyoutubechecke1.jimdofree.com" target="_blank" rel="noreferrer noopener" data-i18n="checkerBtn">詳しく見る</a>
+          </div>
         </div>
-      </div>
 
-      <!-- GitHub Showcase Grid -->
-      <div class="projects-grid">
-        <article class="glass-card tilt-card project-card reveal">
+        <div class="glass-card github-card reveal">
           <div>
-            <div class="project-top">
-              <span class="project-badge">3D Desktop App</span>
-            </div>
-            <h4 style="margin-top: 12px;">Aurora Christmas Snowfall 3D</h4>
-            <p data-i18n="proj1Desc">オーロラ・6種の3Dツリー・降雪・サンタ＆トナカイを描画する Windows 3D デスクトップインテリア。</p>
+            <span class="sns-tag" data-i18n="ghTag">GITHUB STUDIO</span>
+            <h3 data-i18n="ghTitle">youyouboy_ドラゴンオフィス</h3>
+            <p data-i18n="ghDesc">公式 GitHub アカウントページはこちらからご覧いただけます。</p>
           </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/aurora-christmas-snowfall-3d" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="glass-card tilt-card project-card reveal">
           <div>
-            <div class="project-top">
-              <span class="project-badge">AI Video Studio</span>
-            </div>
-            <h4 style="margin-top: 12px;">KoeTrim Pro</h4>
-            <p data-i18n="proj2Desc">Windows ローカルAI搭載の動画無音自動カットスタジオ。高速かつオフライン安全設計。</p>
+            <a class="btn btn-secondary" href="https://github.com/youyouboydragonOfficial" target="_blank" rel="noreferrer noopener" data-i18n="ghBtn">GitHub を見る</a>
           </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/koetrim-pro" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="glass-card tilt-card project-card reveal">
-          <div>
-            <div class="project-top">
-              <span class="project-badge">3D Racing / Action</span>
-            </div>
-            <h4 style="margin-top: 12px;">SUPER KART DELUXE GX</h4>
-            <p data-i18n="proj3Desc">オリジナルギミックを多数搭載した本格 3D カートレーシング Windows ネイティブアプリ。</p>
-          </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/super-kart-deluxe-gx" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="glass-card tilt-card project-card reveal">
-          <div>
-            <div class="project-top">
-              <span class="project-badge">Physics Sim</span>
-            </div>
-            <h4 style="margin-top: 12px;">APEX OVERDRIVE: BeamNG</h4>
-            <p data-i18n="proj4Desc">軟体物理クラッシュ＆6車線ハイウェイを駆ける高精細ドライブシミュレーター。</p>
-          </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/apex-overdrive-beamng" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="glass-card tilt-card project-card reveal">
-          <div>
-            <div class="project-top">
-              <span class="project-badge">Voxel Sandbox</span>
-            </div>
-            <h4 style="margin-top: 12px;">InfiniCraft</h4>
-            <p data-i18n="proj5Desc">無限に広がるボクセルワールドでサバイバル＆クリエイティブが楽しめるサンドボックスゲーム。</p>
-          </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/InfiniCraft" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-
-        <article class="glass-card tilt-card project-card reveal">
-          <div>
-            <div class="project-top">
-              <span class="project-badge">AI Web App</span>
-            </div>
-            <h4 style="margin-top: 12px;">サンタさんの秘密チャット</h4>
-            <p data-i18n="proj6Desc">クリスマス特化型のインタラクティブ検索AIチャット体験。</p>
-          </div>
-          <a class="project-link" href="https://github.com/youyouboydragonOfficial/santa-serch-teach" target="_blank" rel="noreferrer noopener">GitHub Repository →</a>
-        </article>
-      </div>
-
-      <div style="margin-top: 26px; text-align: center;" class="reveal">
-        <a class="btn btn-secondary" href="https://github.com/youyouboydragonOfficial" target="_blank" rel="noreferrer noopener" data-i18n="ghAllBtn">GitHub で全リポジトリを見る →</a>
+        </div>
       </div>
     </section>
 
     <!-- Contact Banner -->
-    <section id="about" class="section" style="padding-top: 24px;">
+    <section id="contact" class="section" style="padding-top: 20px;">
       <div class="glass-card contact-banner reveal">
-        <span class="section-kicker" data-i18n="aboutKicker">CONTACT &amp; OFFICIAL FORM</span>
-        <h2 data-i18n="aboutTitle">お仕事・ご質問・お問い合わせはこちら</h2>
-        <p data-i18n="aboutDesc">動画コラボのご相談、ツールのフィードバック、その他ご連絡は公式お問い合わせフォームからお気軽にどうぞ。</p>
-        <div class="contact-actions">
+        <span class="section-kicker" data-i18n="aboutKicker">CONTACT</span>
+        <h2 data-i18n="aboutTitle">お問い合わせはこちら</h2>
+        <p data-i18n="aboutDesc">ご質問やご連絡は、公式お問い合わせフォームからお気軽にお送りください。</p>
+        <div style="margin-top: 6px;">
           <a class="btn btn-primary" href="https://youyouboydragonofficial.github.io/youyouboy_dragon-Official.form/" target="_blank" rel="noreferrer noopener" data-i18n="aboutFormBtn">お問い合わせフォームへ</a>
-          <a class="btn btn-secondary" href="https://github.com/youyouboydragonOfficial" target="_blank" rel="noreferrer noopener" data-i18n="aboutGithubBtn">GitHub プロフィール</a>
         </div>
       </div>
     </section>
@@ -455,13 +289,13 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="brand">
-        <span class="brand-avatar-ring" style="width: 36px; height: 36px;">
+        <span class="brand-avatar" style="width: 34px; height: 34px;">
           <img src="https://avatars.githubusercontent.com/u/190448703?v=4" alt="youyouboy_dragon official" loading="lazy" />
         </span>
-        <span class="brand-text">
-          <span class="brand-name" style="font-size: 0.94rem;">youyouboy_dragon official</span>
-          <span class="footer-copy">&copy; 2025–2026 youyouboy_dragon official. All rights reserved.</span>
-        </span>
+        <div>
+          <div class="brand-name" style="font-size: 0.92rem;">youyouboy_dragon official</div>
+          <div class="footer-copy">&copy; 2025–2026 youyouboy_dragon official. All rights reserved.</div>
+        </div>
       </div>
 
       <div class="footer-socials">
